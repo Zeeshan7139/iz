@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prime Glazed Solutions — Windows & Doors</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D08A;
+    --dark: #1A1A1A;
+    --dark2: #252525;
+    --dark3: #333;
+    --text: #F5F0E8;
+    --text-muted: #A89F8C;
+    --border: rgba(201,168,76,0.25);
+    --card-bg: rgba(255,255,255,0.04);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    background: rgba(26,26,26,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--text); }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--dark) !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 4px;
+    font-weight: 600 !important;
+    color: var(--dark) !important;
+  }
+  .nav-cta:hover { background: var(--gold-light); color: var(--dark) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 6rem 2rem 4rem;
+    background: linear-gradient(160deg, #1A1A1A 0%, #252010 60%, #1A1A1A 100%);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid var(--border);
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero h1 em { color: var(--gold); font-style: normal; }
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 500px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--dark);
+    padding: 0.8rem 2rem;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    padding: 0.8rem 2rem;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* STATS */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: rgba(201,168,76,0.04);
+  }
+  .stat-item {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    border-right: 1px solid var(--border);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 0.25rem;
+    display: block;
+  }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+  .section-sub {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  /* GALLERY */
+  #gallery { background: var(--dark2); }
+  .gallery-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 0.5rem 1.2rem;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--gold);
+    color: var(--dark);
+    border-color: var(--gold);
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: pointer;
+  }
+  .project-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+  .before-after-container {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+    user-select: none;
+  }
+  .img-before, .img-after {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+  }
+  .img-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 3rem;
+  }
+  .img-placeholder.before { background: #2A2520; }
+  .img-placeholder.after { background: #1E2A20; }
+  .img-placeholder span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .ba-label {
+    position: absolute;
+    top: 0.75rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 3px;
+  }
+  .label-before { left: 0.75rem; background: rgba(0,0,0,0.6); color: #aaa; }
+  .label-after { right: 0.75rem; background: rgba(201,168,76,0.8); color: var(--dark); }
+  .ba-divider {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 3px;
+    background: white;
+    cursor: ew-resize;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+  }
+  .ba-handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 36px; height: 36px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: var(--dark);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    cursor: ew-resize;
+    z-index: 6;
+  }
+  .img-after {
+    clip-path: inset(0 50% 0 0);
+    transition: none;
+  }
+  .card-info {
+    padding: 1rem 1.25rem;
+  }
+  .card-info h3 {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+  }
+  .card-info p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .card-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background: rgba(201,168,76,0.12);
+    color: var(--gold);
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    margin-top: 0.5rem;
+  }
+
+  /* QUOTE FORM */
+  #quote { background: var(--dark); }
+  .quote-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  @media (max-width: 768px) {
+    .quote-layout { grid-template-columns: 1fr; gap: 2rem; }
+    nav { padding: 1rem; }
+    .nav-links { display: none; }
+    .hero { padding: 5rem 1.5rem 3rem; }
+    section { padding: 3.5rem 1.5rem; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat-item:nth-child(2) { border-right: none; }
+  }
+  .contact-block {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card-bg);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s;
+  }
+  .contact-item:hover { border-color: var(--gold); }
+  .contact-icon {
+    width: 44px; height: 44px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .icon-wa { background: rgba(37,211,102,0.15); }
+  .icon-mail { background: rgba(201,168,76,0.15); }
+  .icon-phone { background: rgba(100,150,255,0.15); }
+  .contact-info-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .contact-info-val {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-top: 0.15rem;
+  }
+  .form-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 500px) {
+    .form-row { grid-template-columns: 1fr; }
+  }
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+  .form-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: var(--text-muted); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--gold); }
+  .form-group select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23A89F8C' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+    cursor: pointer;
+  }
+  .form-group select option { background: var(--dark2); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 1.5rem;
+    background: rgba(37,211,102,0.1);
+    border: 1px solid rgba(37,211,102,0.3);
+    border-radius: 8px;
+    margin-top: 1rem;
+    color: #68D391;
+  }
+
+  /* SERVICES */
+  #services { background: var(--dark2); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+  .service-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.75rem 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .service-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .service-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--gold);
+  }
+  .service-card p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* ADMIN PANEL */
+  #admin-toggle-btn {
+    position: fixed;
+    bottom: 100px;
+    right: 1.5rem;
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.5rem 0.8rem;
+    border-radius: 4px;
+    cursor: pointer;
+    z-index: 90;
+    transition: all 0.2s;
+  }
+  #admin-toggle-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  .admin-panel {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(6px);
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+  .admin-panel.visible { display: flex; }
+  .admin-box {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 500px;
+    padding: 2rem;
+    position: relative;
+  }
+  .admin-close {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.4rem;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .admin-close:hover { color: var(--text); }
+  .admin-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  .admin-sub {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 1.75rem;
+  }
+  #admin-login { }
+  #admin-upload { display: none; }
+  .upload-zone {
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    padding: 2.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    margin-bottom: 1.25rem;
+  }
+  .upload-zone:hover, .upload-zone.dragover {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+  .upload-zone p { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem; }
+  .upload-zone .upload-icon { font-size: 2.5rem; display: block; margin-bottom: 0.5rem; }
+  #upload-input { display: none; }
+  .uploaded-preview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .preview-item {
+    aspect-ratio: 1;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 0.5rem;
+  }
+  .preview-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+  }
+  .publish-status {
+    font-size: 0.85rem;
+    padding: 0.75rem;
+    border-radius: 6px;
+    text-align: center;
+    display: none;
+  }
+  .publish-status.success {
+    display: block;
+    background: rgba(37,211,102,0.12);
+    color: #68D391;
+    border: 1px solid rgba(37,211,102,0.3);
+  }
+
+  /* WHATSAPP FLOAT */
+  .wa-float {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 90;
+    background: #25D366;
+    color: white;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: pulse-wa 3s infinite;
+  }
+  .wa-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 28px rgba(37,211,102,0.55);
+  }
+  @keyframes pulse-wa {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 4px 30px rgba(37,211,102,0.65), 0 0 0 8px rgba(37,211,102,0.1); }
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+  footer strong { color: var(--gold); }
+
+  /* EMPTY STATE */
+  .gallery-empty {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text-muted);
+    border: 2px dashed var(--border);
+    border-radius: 10px;
+  }
+  .gallery-empty .empty-icon { font-size: 3rem; margin-bottom: 1rem; display: block; }
+  .gallery-empty p { font-size: 0.9rem; line-height: 1.6; }
+
+  /* Password lock screen */
+  #admin-pass-input {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+  #admin-pass-input:focus { border-color: var(--gold); }
+  #admin-pass-error { color: #FC8181; font-size: 0.85rem; display: none; margin-bottom: 0.75rem; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Prime Glazed <span>Solutions</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Our Work</a></li>
+    <li><a href="#quote">Contact</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#quote" class="nav-cta">Free Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-badge">⭐ Trusted Fitters in London & Home Counties</div>
+    <h1>Premium Doors & Windows <em>Installed Right</em></h1>
+    <p>We transform homes with expert door and window fitting. See the difference in every project — before and after.</p>
+    <div class="hero-actions">
+      <a href="#quote" class="btn-primary">📋 Get a Free Quote</a>
+      <a href="#gallery" class="btn-secondary">🖼 View Our Work</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item">
+    <span class="stat-num">500+</span>
+    <span class="stat-label">Projects Done</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">12+</span>
+    <span class="stat-label">Years Experience</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">100%</span>
+    <span class="stat-label">Satisfaction</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">24h</span>
+    <span class="stat-label">Quote Turnaround</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <span class="section-tag">What We Do</span>
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-sub">From a single door to full property refurbishments — we handle it all with care and quality craftsmanship.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-icon">🚪</span>
+        <h3>Front & Back Doors</h3>
+        <p>uPVC, composite, and timber doors fitted to perfection. Secure, energy-efficient, and stylish.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🪟</span>
+        <h3>Double Glazing</h3>
+        <p>Full window replacements with modern double or triple glazing — warmer home, lower bills.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🏠</span>
+        <h3>French & Patio Doors</h3>
+        <p>Open up your living space with beautifully fitted French or sliding patio doors.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🔧</span>
+        <h3>Repairs & Adjustments</h3>
+        <p>Draughty, sticking, or broken? We fix and tune your existing windows and doors quickly.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🏢</span>
+        <h3>Commercial Projects</h3>
+        <p>Offices, shops, and commercial properties — we handle large-scale installations professionally.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🛡️</span>
+        <h3>Security Upgrades</h3>
+        <p>Multi-point locks, reinforced frames, and security glazing for peace of mind.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-inner">
+    <span class="section-tag">Portfolio</span>
+    <h2 class="section-title">Before & After Work</h2>
+    <p class="section-sub">Drag the slider on each photo to see the transformation. Real projects, real results.</p>
+
+    <div class="gallery-tabs">
+      <button class="tab-btn active" onclick="filterGallery('all', this)">All Work</button>
+      <button class="tab-btn" onclick="filterGallery('doors', this)">Doors</button>
+      <button class="tab-btn" onclick="filterGallery('windows', this)">Windows</button>
+      <button class="tab-btn" onclick="filterGallery('patio', this)">Patio / French</button>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- Demo cards -->
+      <div class="project-card" data-type="doors">
+        <div class="before-after-container" id="ba-0">
+          <div class="img-placeholder before img-before">
+            🚪<span>Before</span>
+          </div>
+          <div class="img-placeholder after img-after" style="clip-path: inset(0 50% 0 0);">
+            🚪✨<span>After</span>
+          </div>
+          <div class="ba-divider" id="div-0"></div>
+          <div class="ba-handle" id="handle-0">⟺</div>
+          <span class="ba-label label-before">Before</span>
+          <span class="ba-label label-after">After</span>
+        </div>
+        <div class="card-info">
+          <h3>Composite Front Door — London</h3>
+          <p>Old timber door replaced with modern composite. Draughtproof and secure.</p>
+          <span class="card-tag">Doors</span>
+        </div>
+      </div>
+
+      <div class="project-card" data-type="windows">
+        <div class="before-after-container" id="ba-1">
+          <div class="img-placeholder before img-before">
+            🪟<span>Before</span>
+          </div>
+          <div class="img-placeholder after img-after" style="clip-path: inset(0 50% 0 0);">
+            🪟✨<span>After</span>
+          </div>
+          <div class="ba-divider" id="div-1"></div>
+          <div class="ba-handle" id="handle-1">⟺</div>
+          <span class="ba-label label-before">Before</span>
+          <span class="ba-label label-after">After</span>
+        </div>
+        <div class="card-info">
+          <h3>Double Glazed Bay Window</h3>
+          <p>Full bay window replacement. Dramatic improvement in insulation and appearance.</p>
+          <span class="card-tag">Windows</span>
+        </div>
+      </div>
+
+      <div class="project-card" data-type="patio">
+        <div class="before-after-container" id="ba-2">
+          <div class="img-placeholder before img-before">
+            🏠<span>Before</span>
+          </div>
+          <div class="img-placeholder after img-after" style="clip-path: inset(0 50% 0 0);">
+            🏠✨<span>After</span>
+          </div>
+          <div class="ba-divider" id="div-2"></div>
+          <div class="ba-handle" id="handle-2">⟺</div>
+          <span class="ba-label label-before">Before</span>
+          <span class="ba-label label-after">After</span>
+        </div>
+        <div class="card-info">
+          <h3>Sliding Patio Doors — Surrey</h3>
+          <p>Old French doors replaced with large aluminium sliding patio doors.</p>
+          <span class="card-tag">Patio / French</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE + CONTACT -->
+<section id="quote">
+  <div class="section-inner">
+    <span class="section-tag">Get In Touch</span>
+    <h2 class="section-title">Request a Free Quote</h2>
+    <div class="quote-layout">
+      <!-- LEFT -->
+      <div>
+        <p class="section-sub" style="margin-bottom:2rem;">Fill in the form and we'll get back to you within 24 hours — or contact us directly for a faster response.</p>
+        <div class="contact-block">
+          <a href="https://wa.me/447405279231?text=Hi,%20I'd%20like%20a%20quote%20for%20doors%20and%20windows" target="_blank" class="contact-item">
+            <div class="contact-icon icon-wa">📱</div>
+            <div>
+              <div class="contact-info-label">WhatsApp (fastest)</div>
+              <div class="contact-info-val">07405 279231</div>
+            </div>
+          </a>
+          <a href="tel:+447405279231" class="contact-item">
+            <div class="contact-icon icon-phone">📞</div>
+            <div>
+              <div class="contact-info-label">Call Us Direct</div>
+              <div class="contact-info-val">07405 279231</div>
+            </div>
+          </a>
+          <div class="contact-item">
+            <div class="contact-icon" style="background:rgba(201,168,76,0.15);">📍</div>
+            <div>
+              <div class="contact-info-label">Our Address</div>
+              <div class="contact-info-val">41 Bengal Road, Ilford, IG1 2EH</div>
+            </div>
+          </div>
+          <a href="mailto:izharu390@gmail.com" class="contact-item">
+            <div class="contact-icon icon-mail">✉️</div>
+            <div>
+              <div class="contact-info-label">Email</div>
+              <div class="contact-info-val">izharu390@gmail.com</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT: FORM -->
+      <div class="form-card">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="e.g. John Smith" id="f-name">
+          </div>
+          <div class="form-group">
+            <label>Phone / WhatsApp</label>
+            <input type="tel" placeholder="07405 279231" id="f-phone">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@email.com" id="f-email">
+        </div>
+        <div class="form-group">
+          <label>Type of Work</label>
+          <select id="f-type">
+            <option value="">— Select a service —</option>
+            <option>Front or Back Door</option>
+            <option>Window Replacement</option>
+            <option>French / Patio Doors</option>
+            <option>Repairs & Adjustments</option>
+            <option>Commercial Project</option>
+            <option>Security Upgrade</option>
+            <option>Other / Not Sure</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Postcode</label>
+          <input type="text" placeholder="e.g. SW1A 1AA" id="f-postcode">
+        </div>
+        <div class="form-group">
+          <label>Tell Us More (optional)</label>
+          <textarea placeholder="Number of windows, material preference, any specific requirements..." id="f-msg"></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%;justify-content:center;" onclick="sendQuote()">
+          📋 Send Quote Request
+        </button>
+        <div class="form-success" id="form-success">
+          ✅ Thanks! We'll be in touch within 24 hours. Or WhatsApp us for an instant response!
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS SECTION -->
+<section id="reviews" style="background:var(--dark2);">
+  <div class="section-inner">
+    <span class="section-tag">What Customers Say</span>
+    <h2 class="section-title">Customer Reviews</h2>
+    <p class="section-sub" style="margin-bottom:2.5rem;">Honest feedback from our valued customers across London and surrounding areas.</p>
+
+    <div id="review-summary" style="display:flex;align-items:center;gap:1.5rem;margin-bottom:2.5rem;padding:1.5rem;background:var(--card-bg);border:1px solid var(--border);border-radius:10px;flex-wrap:wrap;">
+      <div style="text-align:center;">
+        <div style="font-family:Playfair Display,serif;font-size:3.5rem;font-weight:700;color:var(--gold);line-height:1;" id="avg-score">&#8212;</div>
+        <div id="avg-stars" style="font-size:1.3rem;margin:0.25rem 0;">&#9734;&#9734;&#9734;&#9734;&#9734;</div>
+        <div style="font-size:0.8rem;color:var(--text-muted);" id="review-count">No reviews yet</div>
+      </div>
+      <div style="flex:1;min-width:180px;" id="star-bars"></div>
+    </div>
+
+    <div id="reviews-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem;margin-bottom:3rem;">
+      <div id="no-reviews-msg" style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--text-muted);border:2px dashed var(--border);border-radius:10px;font-size:0.9rem;">
+        &#11088; Be the first to leave a review!
+      </div>
+    </div>
+
+    <div style="max-width:580px;margin:0 auto;">
+      <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:2rem;">
+        <h3 style="font-family:Playfair Display,serif;font-size:1.3rem;margin-bottom:0.25rem;">Leave a Review</h3>
+        <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1.5rem;">Your review will be visible once approved. We read every one!</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="rv-name" placeholder="e.g. Sarah T.">
+          </div>
+          <div class="form-group">
+            <label>Location</label>
+            <input type="text" id="rv-location" placeholder="e.g. Ilford">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Service Used</label>
+          <select id="rv-service">
+            <option value="">&#8212; Select &#8212;</option>
+            <option>Front or Back Door</option>
+            <option>Window Replacement</option>
+            <option>French / Patio Doors</option>
+            <option>Repairs &amp; Adjustments</option>
+            <option>Commercial Project</option>
+            <option>Security Upgrade</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Rating</label>
+          <div id="star-picker" style="display:flex;gap:0.4rem;font-size:2rem;cursor:pointer;margin-top:0.25rem;">
+            <span class="star-opt" data-val="1">&#9734;</span>
+            <span class="star-opt" data-val="2">&#9734;</span>
+            <span class="star-opt" data-val="3">&#9734;</span>
+            <span class="star-opt" data-val="4">&#9734;</span>
+            <span class="star-opt" data-val="5">&#9734;</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Your Review</label>
+          <textarea id="rv-text" placeholder="Tell us about your experience..." style="min-height:110px;"></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%;justify-content:center;" onclick="submitReview()">&#11088; Submit Review</button>
+        <div id="rv-success" style="display:none;margin-top:1rem;padding:0.85rem;background:rgba(37,211,102,0.1);border:1px solid rgba(37,211,102,0.3);border-radius:8px;color:#68D391;text-align:center;font-size:0.9rem;">
+          &#9989; Thank you! Your review has been submitted and is awaiting approval.
+        </div>
+        <div id="rv-error" style="display:none;margin-top:0.75rem;color:#FC8181;font-size:0.85rem;text-align:center;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Prime Glazed Solutions (Windows & Doors)</strong> &nbsp;|&nbsp; 41 Bengal Road, Ilford, IG1 2EH &nbsp;|&nbsp; <a href="https://wa.me/447405279231" style="color:var(--gold);text-decoration:none;">WhatsApp Us</a></p>
+  <p style="margin-top:0.5rem;font-size:0.78rem;">© 2025 Prime Glazed Solutions (Windows & Doors). All rights reserved.</p>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" href="https://wa.me/447405279231?text=Hi,%20I'd%20like%20a%20free%20quote" target="_blank" title="Chat on WhatsApp">
+  💬
+</a>
+
+<!-- ADMIN TOGGLE -->
+<button id="admin-toggle-btn" onclick="openAdmin()">🔒 Admin</button>
+
+<!-- ADMIN PANEL -->
+<div class="admin-panel" id="adminPanel">
+  <div class="admin-box">
+    <button class="admin-close" onclick="closeAdmin()">✕</button>
+
+    <!-- LOGIN -->
+    <div id="admin-login">
+      <div class="admin-title">Admin Login</div>
+      <div class="admin-sub">Enter your password to upload project photos.</div>
+      <input type="password" id="admin-pass-input" placeholder="Enter password" onkeydown="if(event.key==='Enter')tryLogin()">
+      <div id="admin-pass-error">❌ Incorrect password. Try again.</div>
+      <button class="btn-primary" style="width:100%;justify-content:center;" onclick="tryLogin()">Login →</button>
+    </div>
+
+    <!-- UPLOAD -->
+    <div id="admin-upload">
+      <div class="admin-title">Upload Project Photos</div>
+      <div class="admin-sub">Add before & after photos to your gallery. Simply select images and publish.</div>
+
+      <div class="form-group">
+        <label>Project Title</label>
+        <input type="text" id="upload-title" placeholder="e.g. Front Door — Barnet">
+      </div>
+      <div class="form-group">
+        <label>Project Type</label>
+        <select id="upload-type">
+          <option value="doors">Doors</option>
+          <option value="windows">Windows</option>
+          <option value="patio">Patio / French</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Short Description</label>
+        <input type="text" id="upload-desc" placeholder="e.g. Old timber door replaced with composite">
+      </div>
+
+      <div class="upload-zone" onclick="document.getElementById('upload-before').click()" id="zone-before">
+        <span class="upload-icon">📸</span>
+        <strong style="font-size:0.9rem;">Click to upload BEFORE photo</strong>
+        <p>JPG or PNG</p>
+      </div>
+      <input type="file" id="upload-before" accept="image/*" onchange="previewImg(this,'prev-before','zone-before')">
+
+      <div class="upload-zone" onclick="document.getElementById('upload-after').click()" id="zone-after" style="margin-top:0.75rem;">
+        <span class="upload-icon">✨</span>
+        <strong style="font-size:0.9rem;">Click to upload AFTER photo</strong>
+        <p>JPG or PNG</p>
+      </div>
+      <input type="file" id="upload-after" accept="image/*" onchange="previewImg(this,'prev-after','zone-after')">
+
+      <div class="uploaded-preview" style="margin-top:1rem;" id="preview-row">
+        <div class="preview-item" id="prev-before" style="background:rgba(255,255,255,0.03);">
+          <span style="font-size:0.7rem;color:var(--text-muted);">Before<br>photo</span>
+        </div>
+        <div class="preview-item" id="prev-after" style="background:rgba(255,255,255,0.03);">
+          <span style="font-size:0.7rem;color:var(--text-muted);">After<br>photo</span>
+        </div>
+      </div>
+
+      <button class="btn-primary" style="width:100%;justify-content:center;margin-top:0.5rem;" onclick="publishProject()">
+        🚀 Publish to Gallery
+      </button>
+      <div class="publish-status" id="pub-status"></div>
+
+      <!-- Admin tab switch to reviews -->
+      <div style="margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--border);">
+        <button class="btn-secondary" style="width:100%;justify-content:center;" onclick="showAdminReviews()">
+          &#11088; Manage Pending Reviews
+        </button>
+      </div>
+    </div>
+
+    <!-- ADMIN REVIEWS MODERATION -->
+    <div id="admin-reviews" style="display:none;">
+      <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.25rem;">
+        <button onclick="showAdminUpload()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1rem;" title="Back">&#8592;</button>
+        <div class="admin-title" style="margin:0;">Pending Reviews</div>
+      </div>
+      <div class="admin-sub">Approve or reject customer reviews before they go live.</div>
+      <div id="pending-list" style="display:flex;flex-direction:column;gap:0.85rem;max-height:420px;overflow-y:auto;"></div>
+      <div id="no-pending" style="text-align:center;padding:2.5rem;color:var(--text-muted);font-size:0.9rem;">
+        &#10003; No pending reviews right now.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---- ADMIN PASSWORD ----
+const ADMIN_PASS = 'admin123'; // ← Change this to your own password
+
+function openAdmin() {
+  document.getElementById('adminPanel').classList.add('visible');
+  document.getElementById('admin-pass-input').focus();
+}
+function closeAdmin() {
+  document.getElementById('adminPanel').classList.remove('visible');
+}
+document.getElementById('adminPanel').addEventListener('click', function(e) {
+  if (e.target === this) closeAdmin();
+});
+function tryLogin() {
+  const pw = document.getElementById('admin-pass-input').value;
+  if (pw === ADMIN_PASS) {
+    document.getElementById('admin-login').style.display = 'none';
+    document.getElementById('admin-upload').style.display = 'block';
+    document.getElementById('admin-reviews').style.display = 'none';
+    document.getElementById('admin-pass-error').style.display = 'none';
+    document.getElementById('admin-pass-input').value = '';
+  } else {
+    document.getElementById('admin-pass-error').style.display = 'block';
+  }
+}
+
+// ---- IMAGE PREVIEW ----
+function previewImg(input, previewId, zoneId) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const el = document.getElementById(previewId);
+    el.innerHTML = '';
+    const img = document.createElement('img');
+    img.src = e.target.result;
+    el.appendChild(img);
+    const zone = document.getElementById(zoneId);
+    zone.style.borderColor = 'var(--gold)';
+  };
+  reader.readAsDataURL(file);
+}
+
+// ---- PUBLISH PROJECT ----
+let projectCount = 3;
+function publishProject() {
+  const title = document.getElementById('upload-title').value.trim();
+  const type = document.getElementById('upload-type').value;
+  const desc = document.getElementById('upload-desc').value.trim();
+  const beforeInput = document.getElementById('upload-before');
+  const afterInput = document.getElementById('upload-after');
+
+  if (!title) { alert('Please enter a project title.'); return; }
+  if (!beforeInput.files[0] || !afterInput.files[0]) {
+    alert('Please upload both a BEFORE and AFTER photo.');
+    return;
+  }
+
+  const beforeURL = document.getElementById('prev-before').querySelector('img')?.src;
+  const afterURL = document.getElementById('prev-after').querySelector('img')?.src;
+  const idx = projectCount++;
+
+  const card = document.createElement('div');
+  card.className = 'project-card';
+  card.dataset.type = type;
+  card.innerHTML = `
+    <div class="before-after-container" id="ba-${idx}">
+      <img class="img-before" src="${beforeURL}" alt="Before" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;">
+      <img class="img-after" src="${afterURL}" alt="After" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 50% 0 0);">
+      <div class="ba-divider" id="div-${idx}"></div>
+      <div class="ba-handle" id="handle-${idx}">⟺</div>
+      <span class="ba-label label-before">Before</span>
+      <span class="ba-label label-after">After</span>
+    </div>
+    <div class="card-info">
+      <h3>${escHtml(title)}</h3>
+      <p>${escHtml(desc)}</p>
+      <span class="card-tag">${type.charAt(0).toUpperCase()+type.slice(1)}</span>
+    </div>
+  `;
+
+  const grid = document.getElementById('galleryGrid');
+  const emptyEl = grid.querySelector('.gallery-empty');
+  if (emptyEl) emptyEl.remove();
+  grid.prepend(card);
+  initBA(idx);
+
+  // reset form
+  document.getElementById('upload-title').value = '';
+  document.getElementById('upload-desc').value = '';
+  document.getElementById('upload-before').value = '';
+  document.getElementById('upload-after').value = '';
+  document.getElementById('prev-before').innerHTML = '<span style="font-size:0.7rem;color:var(--text-muted);">Before<br>photo</span>';
+  document.getElementById('prev-after').innerHTML = '<span style="font-size:0.7rem;color:var(--text-muted);">After<br>photo</span>';
+  document.getElementById('zone-before').style.borderColor = '';
+  document.getElementById('zone-after').style.borderColor = '';
+
+  const pub = document.getElementById('pub-status');
+  pub.className = 'publish-status success';
+  pub.textContent = '✅ Project published to gallery!';
+  setTimeout(() => { pub.className = 'publish-status'; }, 3000);
+}
+function escHtml(t) {
+  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ---- BEFORE/AFTER SLIDER ----
+function initBA(idx) {
+  const container = document.getElementById('ba-' + idx);
+  if (!container) return;
+  const divider = document.getElementById('div-' + idx);
+  const handle = document.getElementById('handle-' + idx);
+  const afterEl = container.querySelector('.img-after');
+
+  function setSlider(pct) {
+    pct = Math.max(0, Math.min(100, pct));
+    divider.style.left = pct + '%';
+    handle.style.left = pct + '%';
+    afterEl.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+  }
+
+  function onMove(clientX) {
+    const rect = container.getBoundingClientRect();
+    const pct = ((clientX - rect.left) / rect.width) * 100;
+    setSlider(pct);
+  }
+
+  let dragging = false;
+  handle.addEventListener('mousedown', e => { dragging = true; e.preventDefault(); });
+  divider.addEventListener('mousedown', e => { dragging = true; e.preventDefault(); });
+  window.addEventListener('mousemove', e => { if (dragging) onMove(e.clientX); });
+  window.addEventListener('mouseup', () => { dragging = false; });
+
+  handle.addEventListener('touchstart', e => { dragging = true; e.preventDefault(); }, { passive: false });
+  window.addEventListener('touchmove', e => { if (dragging) onMove(e.touches[0].clientX); }, { passive: true });
+  window.addEventListener('touchend', () => { dragging = false; });
+}
+
+[0, 1, 2].forEach(initBA);
+
+// ---- GALLERY FILTER ----
+function filterGallery(type, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.project-card').forEach(card => {
+    if (type === 'all' || card.dataset.type === type) {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+// ---- QUOTE FORM ----
+function sendQuote() {
+  const name = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const type = document.getElementById('f-type').value;
+  if (!name || !phone || !type) {
+    alert('Please fill in your name, phone number, and type of work.');
+    return;
+  }
+  const msg = [
+    'Hi, I would like a free quote!',
+    'Name: ' + name,
+    'Phone: ' + phone,
+    'Service: ' + type,
+    'Postcode: ' + (document.getElementById('f-postcode').value.trim() || 'N/A'),
+    'Message: ' + (document.getElementById('f-msg').value.trim() || 'N/A')
+  ].join('%0A');
+  window.open('https://wa.me/447405279231?text=' + msg, '_blank');
+  document.getElementById('form-success').style.display = 'block';
+}
+
+// ---- REVIEWS SYSTEM ----
+let selectedStars = 0;
+let pendingReviews = [];
+let approvedReviews = [];
+
+// Star picker
+document.querySelectorAll('.star-opt').forEach(star => {
+  star.addEventListener('mouseover', function() {
+    const val = parseInt(this.dataset.val);
+    document.querySelectorAll('.star-opt').forEach((s,i) => {
+      s.textContent = i < val ? '\u2605' : '\u2606';
+      s.style.color = i < val ? 'var(--gold)' : 'var(--text-muted)';
+    });
+  });
+  star.addEventListener('mouseout', function() {
+    document.querySelectorAll('.star-opt').forEach((s,i) => {
+      s.textContent = i < selectedStars ? '\u2605' : '\u2606';
+      s.style.color = i < selectedStars ? 'var(--gold)' : 'var(--text-muted)';
+    });
+  });
+  star.addEventListener('click', function() {
+    selectedStars = parseInt(this.dataset.val);
+    document.querySelectorAll('.star-opt').forEach((s,i) => {
+      s.textContent = i < selectedStars ? '\u2605' : '\u2606';
+      s.style.color = i < selectedStars ? 'var(--gold)' : 'var(--text-muted)';
+    });
+  });
+});
+
+function starsHtml(n, size) {
+  let s = '';
+  for (let i = 1; i <= 5; i++) {
+    s += i <= n ? '<span style="color:var(--gold);">\u2605</span>' : '<span style="color:var(--text-muted);">\u2606</span>';
+  }
+  return s;
+}
+
+function submitReview() {
+  const name = document.getElementById('rv-name').value.trim();
+  const location = document.getElementById('rv-location').value.trim();
+  const service = document.getElementById('rv-service').value;
+  const text = document.getElementById('rv-text').value.trim();
+  const errEl = document.getElementById('rv-error');
+  errEl.style.display = 'none';
+
+  if (!name) { errEl.textContent = 'Please enter your name.'; errEl.style.display = 'block'; return; }
+  if (!selectedStars) { errEl.textContent = 'Please select a star rating.'; errEl.style.display = 'block'; return; }
+  if (!text || text.length < 10) { errEl.textContent = 'Please write at least a short review.'; errEl.style.display = 'block'; return; }
+
+  const review = {
+    id: Date.now(),
+    name: name,
+    location: location || 'London',
+    service: service || 'General',
+    stars: selectedStars,
+    text: text,
+    date: new Date().toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' })
+  };
+
+  pendingReviews.push(review);
+
+  // Reset form
+  document.getElementById('rv-name').value = '';
+  document.getElementById('rv-location').value = '';
+  document.getElementById('rv-service').value = '';
+  document.getElementById('rv-text').value = '';
+  selectedStars = 0;
+  document.querySelectorAll('.star-opt').forEach(s => {
+    s.textContent = '\u2606';
+    s.style.color = 'var(--text-muted)';
+  });
+
+  document.getElementById('rv-success').style.display = 'block';
+  setTimeout(() => { document.getElementById('rv-success').style.display = 'none'; }, 5000);
+
+  // Notify admin badge
+  updatePendingBadge();
+}
+
+function updatePendingBadge() {
+  const btn = document.getElementById('admin-toggle-btn');
+  if (pendingReviews.length > 0) {
+    btn.textContent = '\uD83D\uDD12 Admin (' + pendingReviews.length + ' review' + (pendingReviews.length > 1 ? 's' : '') + ')';
+    btn.style.borderColor = 'var(--gold)';
+    btn.style.color = 'var(--gold)';
+  } else {
+    btn.textContent = '\uD83D\uDD12 Admin';
+    btn.style.borderColor = '';
+    btn.style.color = '';
+  }
+}
+
+function showAdminReviews() {
+  document.getElementById('admin-upload').style.display = 'none';
+  document.getElementById('admin-reviews').style.display = 'block';
+  renderPendingList();
+}
+function showAdminUpload() {
+  document.getElementById('admin-reviews').style.display = 'none';
+  document.getElementById('admin-upload').style.display = 'block';
+}
+
+function renderPendingList() {
+  const list = document.getElementById('pending-list');
+  const noneMsg = document.getElementById('no-pending');
+  list.innerHTML = '';
+  if (pendingReviews.length === 0) {
+    noneMsg.style.display = 'block';
+    return;
+  }
+  noneMsg.style.display = 'none';
+  pendingReviews.forEach(rv => {
+    const card = document.createElement('div');
+    card.style.cssText = 'background:var(--card-bg);border:1px solid var(--border);border-radius:8px;padding:1rem;';
+    card.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem;flex-wrap:wrap;">
+        <div>
+          <strong style="font-size:0.95rem;">${escHtml(rv.name)}</strong>
+          <span style="font-size:0.75rem;color:var(--text-muted);margin-left:0.5rem;">${escHtml(rv.location)} &bull; ${rv.date}</span>
+        </div>
+        <span style="font-size:0.9rem;">${starsHtml(rv.stars)}</span>
+      </div>
+      <div style="font-size:0.78rem;color:var(--gold);margin:0.35rem 0;">${escHtml(rv.service)}</div>
+      <p style="font-size:0.88rem;color:var(--text-muted);margin:0.4rem 0 0.85rem;line-height:1.5;">"${escHtml(rv.text)}"</p>
+      <div style="display:flex;gap:0.6rem;">
+        <button class="btn-primary" style="padding:0.4rem 1rem;font-size:0.82rem;" onclick="approveReview(${rv.id})">&#10003; Approve</button>
+        <button class="btn-secondary" style="padding:0.4rem 1rem;font-size:0.82rem;border-color:rgba(252,129,129,0.4);color:#FC8181;" onclick="rejectReview(${rv.id})">&#10007; Reject</button>
+      </div>
+    `;
+    list.appendChild(card);
+  });
+}
+
+function approveReview(id) {
+  const idx = pendingReviews.findIndex(r => r.id === id);
+  if (idx === -1) return;
+  const rv = pendingReviews.splice(idx, 1)[0];
+  approvedReviews.unshift(rv);
+  renderApprovedReviews();
+  renderPendingList();
+  updatePendingBadge();
+}
+
+function rejectReview(id) {
+  const idx = pendingReviews.findIndex(r => r.id === id);
+  if (idx !== -1) pendingReviews.splice(idx, 1);
+  renderPendingList();
+  updatePendingBadge();
+}
+
+function renderApprovedReviews() {
+  const grid = document.getElementById('reviews-grid');
+  const noneMsg = document.getElementById('no-reviews-msg');
+  grid.innerHTML = '';
+  if (approvedReviews.length === 0) {
+    grid.appendChild(noneMsg);
+    return;
+  }
+  approvedReviews.forEach(rv => {
+    const card = document.createElement('div');
+    card.style.cssText = 'background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:1.25rem;display:flex;flex-direction:column;gap:0.6rem;';
+    card.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:1rem;">${starsHtml(rv.stars)}</span>
+        <span style="font-size:0.75rem;color:var(--text-muted);">${rv.date}</span>
+      </div>
+      <p style="font-size:0.9rem;color:var(--text);line-height:1.6;font-style:italic;">"${escHtml(rv.text)}"</p>
+      <div style="border-top:1px solid var(--border);padding-top:0.6rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
+        <div>
+          <strong style="font-size:0.9rem;">${escHtml(rv.name)}</strong>
+          <span style="font-size:0.78rem;color:var(--text-muted);margin-left:0.4rem;">${escHtml(rv.location)}</span>
+        </div>
+        <span style="font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;background:rgba(201,168,76,0.12);color:var(--gold);padding:0.2rem 0.5rem;border-radius:3px;">${escHtml(rv.service)}</span>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+  updateReviewSummary();
+}
+
+function updateReviewSummary() {
+  const total = approvedReviews.length;
+  if (total === 0) return;
+  const avg = approvedReviews.reduce((a, r) => a + r.stars, 0) / total;
+  document.getElementById('avg-score').textContent = avg.toFixed(1);
+  let starsStr = '';
+  for (let i = 1; i <= 5; i++) starsStr += i <= Math.round(avg) ? '\u2605' : '\u2606';
+  document.getElementById('avg-stars').innerHTML = '<span style="color:var(--gold);">' + starsStr + '</span>';
+  document.getElementById('review-count').textContent = total + ' review' + (total !== 1 ? 's' : '');
+
+  // Bar chart
+  const bars = document.getElementById('star-bars');
+  bars.innerHTML = '';
+  for (let s = 5; s >= 1; s--) {
+    const count = approvedReviews.filter(r => r.stars === s).length;
+    const pct = total ? Math.round((count / total) * 100) : 0;
+    bars.innerHTML += `
+      <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.3rem;">
+        <span style="font-size:0.75rem;color:var(--text-muted);width:10px;text-align:right;">${s}</span>
+        <span style="color:var(--gold);font-size:0.7rem;">\u2605</span>
+        <div style="flex:1;height:6px;background:rgba(255,255,255,0.08);border-radius:3px;overflow:hidden;">
+          <div style="height:100%;width:${pct}%;background:var(--gold);border-radius:3px;transition:width 0.4s;"></div>
+        </div>
+        <span style="font-size:0.72rem;color:var(--text-muted);width:20px;">${count}</span>
+      </div>`;
+  }
+}
+
+// Override tryLogin to also reset admin-reviews on login
+const _origTryLogin = tryLogin;
+// Already defined above, just patch the display logic
+
+</script>
+</body>
+</html>
